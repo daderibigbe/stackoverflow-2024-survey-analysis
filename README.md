@@ -48,6 +48,9 @@ Neither appears in the top 10 languages developers currently use, yet both break
 **3. PostgreSQL is the only major database gaining ground.**
 Of the ten most-used databases, PostgreSQL is the sole one whose raw count rises from current use (11,514) to future intent (12,193). MySQL falls from 8,556 to 6,204 and drops from #2 to #4. Redis jumps from #6 to #2. Oracle leaves the top 10 entirely; Supabase enters it.
 
+**4. The stack that wins today also wins tomorrow.**
+JavaScript leads languages, PostgreSQL leads databases, AWS dominates cloud platforms, and Node.js and React lead web frameworks. All four hold their top spot in the "want to work with" data too. The churn happens beneath the leaders, not at the top.
+
 ### A note on interpretation
 
 Total "want to work with" selections are lower than "have worked with" selections across the board, because respondents name fewer aspirational technologies than ones they've touched. So an absolute decline does not by itself mean a technology is dying. **Rank changes and relative share are the more reliable signals**, which is why the findings above lean on movement between positions rather than raw drops. PostgreSQL's rise is notable precisely because it grows against that downward baseline.
@@ -56,13 +59,13 @@ Total "want to work with" selections are lower than "have worked with" selection
 
 A 3-tab interactive dashboard built in IBM Cognos Analytics.
 
-**Tab 1: Current Technology Use** covers the top 10 languages, databases, platforms, and web frameworks developers work with today.
+**Tab 1: Current Technology Usage** covers the top 10 languages, databases, platforms, and web frameworks developers work with today.
 
-![Dashboard Tab 1: Current Technology Use](images/dashboard-tab1-current-usage.png)
+![Dashboard Tab 1: Current Technology Usage](images/dashboard-tab1-current-usage.png)
 
-**Tab 2: Future Technology Trend** covers the same four categories, filtered to what developers want to work with next year.
+**Tab 2: Future Technology Trends** covers the same four categories, filtered to what developers want to work with next year.
 
-![Dashboard Tab 2: Future Technology Trend](images/dashboard-tab2-future-trends.png)
+![Dashboard Tab 2: Future Technology Trends](images/dashboard-tab2-future-trends.png)
 
 **Tab 3: Demographics** covers respondent age, country, and education distribution.
 
@@ -75,31 +78,19 @@ Respondents skew 25 to 34 years old (41%), concentrated in the United States, Ge
 ```
 .
 ├── README.md
-├── notebooks/
-│   ├── 01_data_cleaning.ipynb
-│   ├── 02_exploratory_analysis.ipynb
-│   └── 03_visualizations.ipynb
-├── scripts/
-│   └── generate_presentation.py     # builds the summary deck via python-pptx
 ├── images/
 │   ├── dashboard-tab1-current-usage.png
 │   ├── dashboard-tab2-future-trends.png
 │   └── dashboard-tab3-demographics.png
-├── reports/
-│   └── capstone_report.pdf
-└── requirements.txt
+└── reports/
+    └── capstone_report.pdf     # full 18-slide analysis deck
 ```
 
-## Running It
+## The Full Report
 
-```bash
-git clone https://github.com/daderibigbe/stackoverflow-2024-survey-analysis.git
-cd stackoverflow-2024-survey-analysis
-pip install -r requirements.txt
-jupyter notebook
-```
+The complete analysis, including methodology, both trend chart pairs, all three dashboard tabs, and the discussion, is in [`reports/capstone_report.pdf`](reports/capstone_report.pdf).
 
-The raw survey file is not committed to this repo. Download it from the [Stack Overflow Developer Survey](https://survey.stackoverflow.co/) archive and place it in a local `data/` directory.
+Raw survey data is not committed here. It can be downloaded from the [Stack Overflow Developer Survey](https://survey.stackoverflow.co/) archive.
 
 ## What I'd Do Next
 
