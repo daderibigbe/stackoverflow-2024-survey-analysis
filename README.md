@@ -42,18 +42,22 @@ Python (Pandas, Matplotlib), IBM Cognos Analytics, python-pptx
 **1. SQL is the most durable skill in the survey.**
 SQL ranks #2 in current use (12,602 respondents) and holds #2 in future intent (10,944). Almost every other language shifts position. Nothing displaces SQL, which makes it the safest single investment for anyone entering data work.
 
-**2. Rust and Go are pure aspiration, not current practice.**
-Neither appears in the top 10 languages developers currently use, yet both break into the top 10 for next year (Go 5,661; Rust 5,597), displacing PHP and PowerShell. That gap between zero current presence and top-10 desire is the clearest "emerging technology" signal in the dataset.
+**2. Rust and Go are the fastest growing languages.**
+Rust grows 145% (2,284 to 5,597) and Go 71% (3,305 to 5,661), the largest gains among widely used languages. Both sit outside the current top 10, at ranks 14 and 11, which is exactly why a top-10-only comparison misses them and makes them look like they appeared from nowhere.
 
-**3. PostgreSQL is the only major database gaining ground.**
-Of the ten most-used databases, PostgreSQL is the sole one whose raw count rises from current use (11,514) to future intent (12,193). MySQL falls from 8,556 to 6,204 and drops from #2 to #4. Redis jumps from #6 to #2. Oracle leaves the top 10 entirely; Supabase enters it.
+**3. Three databases grow against a falling baseline.**
+Of the ten most-used databases, only Redis (+9.8%), PostgreSQL (+5.9%), and Elasticsearch (+5.0%) rise from current use to future intent. PostgreSQL adds the most people (+679) from an already dominant base; Redis grows fastest by rate and climbs four ranks. MySQL falls 27.5% and Oracle 41.6%.
 
 **4. The stack that wins today also wins tomorrow.**
 JavaScript leads languages, PostgreSQL leads databases, AWS dominates cloud platforms, and Node.js and React lead web frameworks. All four hold their top spot in the "want to work with" data too. The churn happens beneath the leaders, not at the top.
 
 ### A note on interpretation
 
-Total "want to work with" selections are lower than "have worked with" selections across the board, because respondents name fewer aspirational technologies than ones they've touched. So an absolute decline does not by itself mean a technology is dying. **Rank changes and relative share are the more reliable signals**, which is why the findings above lean on movement between positions rather than raw drops. PostgreSQL's rise is notable precisely because it grows against that downward baseline.
+Two traps produce confidently wrong answers here, and the analysis notebook demonstrates both.
+
+First, respondents name fewer technologies when asked what they *want* than what they *have used*. Language picks fall from 6.19 to 5.64 per respondent, databases from 3.69 to 3.50. Every count drops on the "want" side by default, so an absolute decline does not by itself mean a technology is dying. **Rank movement and relative change are the trustworthy signals.**
+
+Second, comparing the two top-10 lists directly makes technologies just outside one list look like they have zero presence. Rust appears to come from nowhere until you check the full distribution and find 2,284 current users at rank 14. Always look past the truncation.
 
 ## Dashboard
 
@@ -78,6 +82,8 @@ Respondents skew 25 to 34 years old (41%), concentrated in the United States, Ge
 ```
 .
 ├── README.md
+├── notebooks/
+│   └── 01_technology_rankings.ipynb    # splitting, counting, and ranking the tech fields
 ├── images/
 │   ├── dashboard-tab1-current-usage.png
 │   ├── dashboard-tab2-future-trends.png
@@ -85,6 +91,10 @@ Respondents skew 25 to 34 years old (41%), concentrated in the United States, Ge
 └── reports/
     └── capstone_report.pdf     # full 18-slide analysis deck
 ```
+
+## The Analysis
+
+[`notebooks/01_technology_rankings.ipynb`](notebooks/01_technology_rankings.ipynb) contains the core technique: splitting the semicolon-delimited multi-select fields, counting individual technologies, and comparing current use against future intent. It also works through the two ways this data misleads you if you take the top-10 lists at face value. Outputs are saved, so it reads without running anything.
 
 ## The Full Report
 
